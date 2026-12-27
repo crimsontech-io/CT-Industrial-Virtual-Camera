@@ -1,4 +1,4 @@
-<img src="docs/icon.png" alt="" width="72" align="left">
+<img src="https://raw.githubusercontent.com/crimsontech-io/CT-Industrial-Virtual-Camera/master/docs/icon.png" alt="" width="72" align="left">
 
 # Crimson Cam Simulator
 
@@ -25,23 +25,23 @@ changing the application.
 
 Pure Python: PyQt5, NumPy and OpenCV. Windows and Linux.
 
-![window](docs/window.png)
+![window](https://raw.githubusercontent.com/crimsontech-io/CT-Industrial-Virtual-Camera/master/docs/window.png)
 
 ## Install
 
 ```bash
-pip install gige-camera-simulator            # once published; until then:
-git clone https://github.com/OWNER/gige-camera-simulator
-cd gige-camera-simulator
+pip install ct-virtual-camera                # or from source:
+git clone https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera.git
+cd CT-Industrial-Virtual-Camera
 pip install .                                # or just: pip install -r requirements.txt
 ```
 
 ## Quick start
 
 ```bash
-gige-camera-simulator --gige --folder ./images          # window, GigE camera serving ./images
-gige-camera-simulator-headless --source ./clip.mp4      # no window (also: --source 0 for webcam 0)
-camsim-trigger --image ./images/ng_01.png               # one hardware trigger pulse with that image
+camsim --gige --folder ./images                 # window, GigE camera serving ./images
+camsim-headless --source ./clip.mp4             # no window (also: --source 0 for webcam 0)
+camsim-trigger --image ./images/ng_01.png       # one hardware trigger pulse with that image
 ```
 
 From a source checkout without installing, use `python launch.py ...` (`python launch.py gige ...`,
@@ -117,11 +117,11 @@ into the profile). `UserSetLoad` restores them (`Default` = factory settings), a
 ## Command line
 
 ```
-gige-camera-simulator [--folder DIR | --video FILE | --webcam N | --stream URL] [--profile NAME]
-                      [--order loop|random|once] [--fps 5] [--port 5599] [--name Simulator]
-                      [--gige [--ip IP] [--width W --height H]]
-gige-camera-simulator-headless [--source TEXT] [--order ...] [--fps 5] [--name SimGigE]
-                               [--ip IP] [--width W --height H] [--debug]
+camsim [--folder DIR | --video FILE | --webcam N | --stream URL] [--profile NAME]
+       [--order loop|random|once] [--fps 5] [--port 5599] [--name Simulator]
+       [--gige [--ip IP] [--width W --height H]]
+camsim-headless [--source TEXT] [--order ...] [--fps 5] [--name SimGigE]
+                [--ip IP] [--width W --height H] [--debug]
 camsim-trigger [--image FILE] [--count N] [--interval-ms MS] [--port 5599]
 ```
 
@@ -135,14 +135,14 @@ camsim-trigger [--image FILE] [--count N] [--interval-ms MS] [--port 5599]
 | Other GigE Vision clients (Aravis, Harvesters + GenTL producers, vendor viewers) | untested; reports welcome |
 
 Supported: GVCP discovery, READREG / WRITEREG / READMEM / WRITEMEM, control privilege and heartbeat, stream
-channel 0 with test packet, RGB8 and Mono8, the features listed in [docs/GIGE.md](docs/GIGE.md).
+channel 0 with test packet, RGB8 and Mono8, the features listed in [docs/GIGE.md](https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/blob/master/docs/GIGE.md).
 Not supported: packet resend, events / message channel, chunk data, action commands, multiple stream channels,
 changing Width / Height from the client. One GigE simulator per PC (it needs UDP port 3956).
 
 ## Without GigE: the TCP protocol
 
 Without `--gige` the simulator is reachable only on localhost TCP (port 5599), with a small
-length-prefixed JSON protocol ([docs/PROTOCOL.md](docs/PROTOCOL.md)). Use it from test code with the bundled
+length-prefixed JSON protocol ([docs/PROTOCOL.md](https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/blob/master/docs/PROTOCOL.md)). Use it from test code with the bundled
 client, or write an adapter that makes it look like your camera SDK:
 
 ```python
@@ -175,7 +175,7 @@ load. GigE mode needs no profile: clients read the GenICam XML.
 
 The GigE control port accepts commands from any host on the network, without authentication, as GigE Vision
 cameras do. Run GigE mode only on networks you trust. Profiles store stream URLs, including any password in
-them, in plain text. See [SECURITY.md](SECURITY.md).
+them, in plain text. See [SECURITY.md](https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/blob/master/SECURITY.md).
 
 ## Project layout
 
@@ -193,11 +193,11 @@ them, in plain text. See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Run the tests with `pip install .[test]` then `pytest`.
+See [CONTRIBUTING.md](https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/blob/master/CONTRIBUTING.md). Run the tests with `pip install .[test]` then `pytest`.
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/blob/master/LICENSE).
 
 Hikrobot and MVS are trademarks of their respective owners. This project is not affiliated with or endorsed by
 them; they are named only to describe compatibility.

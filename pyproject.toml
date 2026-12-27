@@ -3,13 +3,13 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "gige-camera-simulator"
+name = "ct-virtual-camera"
 dynamic = ["version"]
 description = "Software GigE Vision camera: serves images, video, webcam or a stream to machine-vision apps without hardware"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.8"
-authors = [{ name = "The gige-camera-simulator authors" }]
+authors = [{ name = "The CT Virtual Camera authors" }]
 keywords = ["gige vision", "genicam", "gvcp", "gvsp", "camera", "simulator", "machine vision", "emulator"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -28,15 +28,16 @@ dependencies = ["PyQt5>=5.15", "numpy", "opencv-python"]
 test = ["pytest>=7"]
 
 [project.scripts]
-gige-camera-simulator-headless = "camera_simulator.gige.__main__:main"
+camsim-headless = "camera_simulator.gige.__main__:main"
 camsim-trigger = "camera_simulator.trigger:main"
 
 [project.gui-scripts]
-gige-camera-simulator = "camera_simulator.window:main"
+camsim = "camera_simulator.window:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/gige-camera-simulator"
-Issues = "https://github.com/OWNER/gige-camera-simulator/issues"
+Homepage = "https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera"
+Issues = "https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/issues"
+Changelog = "https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera/blob/master/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = { "camera_simulator" = "." }

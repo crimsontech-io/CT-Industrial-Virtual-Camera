@@ -17,8 +17,8 @@ and what a pull request needs.
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/gige-camera-simulator
-cd gige-camera-simulator
+git clone https://github.com/crimsontech-io/CT-Industrial-Virtual-Camera.git
+cd CT-Industrial-Virtual-Camera
 python -m venv .venv
 . .venv/bin/activate                 # Windows: .venv\Scripts\activate
 pip install -e .[test] ruff

@@ -4,6 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+- pip package `ct-virtual-camera`; commands `camsim`, `camsim-headless`, `camsim-trigger`; PyPI publish workflow.
 - Name: Crimson Cam Simulator, with an app icon (window, taskbar, trigger bar).
 - Vendor profiles (`vendors/`): TCP error codes and enum values per SDK; `hikrobot` (default, unchanged
   behaviour) and `genicam`; `--vendor`, Advanced → SDK style, profile key `vendor`. Enum features accept symbols.

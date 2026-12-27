@@ -4,7 +4,7 @@
     python launch.py trigger [options]
 
 Registers this folder as the ``camera_simulator`` package, then starts the chosen entry point. After
-``pip install .`` use the ``gige-camera-simulator`` commands instead.
+``pip install .`` use the ``camsim`` / ``camsim-headless`` commands instead.
 """
 import importlib.util
 import sys
