@@ -73,10 +73,12 @@ class GigEDevice:
     def __init__(self, camera, ip: str, *, mac: bytes = bytes([0x02, 0x53, 0x49, 0x4D, 0x00, 0x01]),
                  model: str = "SIM-GEV", vendor: str = "Open Camera Simulator", serial: str = "SIMGEV0001",
                  user_name: str = "Simulator", subnet: str = "255.255.255.0", gateway: str = "0.0.0.0",
+                 find_ip: Optional[Callable[[], str]] = None,
                  on_event: Optional[Callable[[str, Dict], None]] = None,
                  on_acquisition: Optional[Callable[[bool], None]] = None):
         self.camera = camera
         self.ip, self.mac = ip, mac
+        self.find_ip = find_ip  # asked at every discovery: the PC can change its network while this runs
         self.model, self.vendor, self.serial = model, vendor, serial
         self.on_event = on_event or (lambda kind, data: None)
         self.on_acquisition = on_acquisition or (lambda on: None)
@@ -134,7 +136,19 @@ class GigEDevice:
         self._put32(B_SCPS0, 1500)
         self._put32(B_SCC0, 0)
 
+    def _refresh_ip(self) -> None:
+        """Announce the address the PC has now. Clients connect to the announced one."""
+        ip = self.find_ip() if self.find_ip else self.ip
+        if ip == self.ip:
+            return
+        self.ip = ip
+        value = struct.unpack(">I", socket.inet_aton(ip))[0]
+        self._put32(B_IP, value)
+        self._put32(B_PERSISTENT_IP, value)
+        self.on_event("server", {"gige": f"{ip} (UDP {GVCP_PORT})"})
+
     def discovery_payload(self) -> bytes:
+        self._refresh_ip()
         return bytes(self.boot[0:0xF8])
 
     def set_format(self, width: int, height: int, pixel_format: int = genicam.PIXEL_RGB8) -> None:

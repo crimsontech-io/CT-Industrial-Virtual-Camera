@@ -52,6 +52,7 @@ def start_gige(server, ip: Optional[str] = None, width: int = 0, height: int = 0
         width, height = server.source.frame_size() or (640, 480)
     device = GigEDevice(server, ip or host_ip(), model="SIM-GEV", vendor="Open Camera Simulator",
                         serial=f"GEV{server.serial}"[:15], user_name=server.name[:15],
+                        find_ip=None if ip else host_ip,
                         on_event=lambda kind, data: server.on_event(kind, data))
     device.set_format(width, height)
     streamer = Streamer(device, server)

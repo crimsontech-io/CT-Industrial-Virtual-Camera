@@ -49,6 +49,20 @@ def _writereg(dev, a, v, addr=("127.0.0.1", 50000)):
     return status
 
 
+def test_gige_announces_the_current_address():
+    """The PC changes its network while the simulator runs."""
+    _, dev = _gige()
+    now, events = ["127.0.0.1"], []
+    dev.find_ip, dev.on_event = lambda: now[0], lambda kind, data: events.append(data)
+    shown = lambda: socket.inet_ntoa(_cmd(dev, gvcp.DISCOVERY_CMD)[2][0x24:0x28])
+    assert shown() == "127.0.0.1" and not events
+    now[0] = "10.1.2.3"
+    assert shown() == dev.ip == "10.1.2.3" and len(events) == 1
+    dev.find_ip = None  # a fixed address (--ip) stays
+    now[0] = "10.9.9.9"
+    assert shown() == "10.1.2.3"
+
+
 def test_gige_discovery_and_bootstrap():
     _, dev = _gige()
     status, ack, body = _cmd(dev, gvcp.DISCOVERY_CMD)
